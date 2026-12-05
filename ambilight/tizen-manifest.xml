@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="org.quiethome.ambilight" version="0.2.20" api-version="6.5" xmlns="http://tizen.org/ns/packages">
+  <author>Quietizen contributors</author>
+  <profile name="tv" />
+  <service-application appid="org.quiethome.ambilight" exec="QuietAmbilight.dll" multiple="false" nodisplay="true" taskmanage="false" api-version="9" type="dotnet" on-boot="false" auto-restart="false">
+    <label>Quiet Ambilight Dienst</label>
+    <icon>QuietAmbilight.png</icon>
+    <splash-screens />
+  </service-application>
+  <privileges>
+    <privilege>http://tizen.org/privilege/internet</privilege>
+    <privilege>http://tizen.org/privilege/network.get</privilege>
+  </privileges>
+</manifest>

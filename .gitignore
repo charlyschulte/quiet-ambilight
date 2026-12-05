@@ -1,0 +1,13 @@
+.local/
+ambilight/config.json
+**/bin/
+**/obj/
+__pycache__/
+.DS_Store
+*.key
+*.pem
+*.p12
+*.pfx
+*.tpk
+*.wgt
+*.log

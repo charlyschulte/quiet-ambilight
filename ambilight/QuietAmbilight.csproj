@@ -1,0 +1,41 @@
+<Project Sdk="Tizen.NET.Sdk/1.1.9">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>tizen90</TargetFramework>
+    <RootNamespace>QuietAmbilight</RootNamespace>
+    <AssemblyName>QuietAmbilight</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <DebugType>None</DebugType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <TieredCompilation>true</TieredCompilation>
+    <TieredCompilationQuickJit>true</TieredCompilationQuickJit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TizenTpkFiles Include="../.local/artifacts/ambilight-settings.key" Condition="Exists('../.local/artifacts/ambilight-settings.key')">
+      <TizenTpkSubDir>res/</TizenTpkSubDir>
+      <TizenTpkFileName>settings.key</TizenTpkFileName>
+    </TizenTpkFiles>
+    <TizenTpkFiles Include="config.json" Condition="Exists('config.json')">
+      <TizenTpkSubDir>res/</TizenTpkSubDir>
+      <TizenTpkFileName>config.json</TizenTpkFileName>
+    </TizenTpkFiles>
+    <TizenTpkFiles Include="config.example.json" Condition="!Exists('config.json')">
+      <TizenTpkSubDir>res/</TizenTpkSubDir>
+      <TizenTpkFileName>config.json</TizenTpkFileName>
+    </TizenTpkFiles>
+    <TizenTpkFiles Include="settings-ui/quiet-ambilight.png">
+      <TizenTpkSubDir>shared/res/</TizenTpkSubDir>
+      <TizenTpkFileName>QuietAmbilight.png</TizenTpkFileName>
+    </TizenTpkFiles>
+  </ItemGroup>
+</Project>

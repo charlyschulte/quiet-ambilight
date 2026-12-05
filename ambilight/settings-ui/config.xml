@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://quiethome.org/ambilight-settings" version="0.2.10" viewmodes="maximized">
+  <tizen:application id="qambset001.settings" package="qambset001" required_version="6.5" />
+  <content src="index.html" />
+  <icon src="quiet-ambilight.png" />
+  <name>Quiet Ambilight</name>
+  <tizen:profile name="tv-samsung" />
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" />
+  <tizen:privilege name="http://tizen.org/privilege/internet" />
+  <tizen:privilege name="http://developer.samsung.com/privilege/network.public" />
+  <tizen:privilege name="http://tizen.org/privilege/application.launch" />
+</widget>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, user-scalable=no">
+  <title>Quiet Ambilight</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">QUIETIZEN</span><h1>Quiet Ambilight</h1></div>
+    <div id="connection" class="pill offline">Dienst wird gestartet …</div>
+  </header>
+
+  <main>
+    <section class="status-grid">
+      <div class="metric"><span>Quelle</span><strong id="backend">–</strong></div>
+      <div class="metric"><span>Bildrate</span><strong><b id="fps">0</b> fps</strong></div>
+      <div class="metric"><span>WLED</span><strong id="wledState">–</strong></div>
+      <div class="metric"><span>Home Assistant</span><strong id="mqttState">–</strong></div>
+    </section>
+    <p id="ppiDetail" class="hint" hidden></p>
+    <p id="movieEdgeStatus" class="hint" hidden></p>
+
+    <p class="remote-help"><strong>Fernbedienung:</strong> ↑/↓ navigieren · ←/→ Wert ändern · OK Feld bearbeiten oder auswählen · Zurück beenden</p>
+
+    <section class="card">
+      <h2>Einrichtung im Browser</h2>
+      <p class="hint">Die Web-Einrichtung bleibt zehn Minuten geöffnet.</p>
+      <p class="tv-address">TV-IP <strong id="tvIp">–</strong></p>
+      <div class="button-row">
+        <button type="button" id="lanStart" class="focusable primary">Web-Einrichtung starten</button>
+        <button type="button" id="lanStop" class="focusable secondary" disabled>Jetzt beenden</button>
+      </div>
+      <div id="lanDetails" class="lan-details" hidden>
+        <div class="lan-address">
+          <span>In die Browser-Adresszeile auf Handy oder PC eingeben</span>
+          <code id="lanUrl">–</code>
+          <p>Nutze das gleiche Heimnetz und gib die Adresse vollständig mit http:// und Port ein.</p>
+        </div>
+        <div class="lan-access">
+          <div><span>Zugangscode</span><strong id="lanCode">–</strong></div>
+          <div><span>Restzeit</span><strong id="lanRemaining">–</strong></div>
+        </div>
+      </div>
+      <p id="lanMessage" class="hint" role="status">Web-Einrichtung ist aus.</p>
+    </section>
+
+    <section class="card">
+      <h2>WLED und LED-Streifen</h2>
+      <label class="toggle row"><span>Ambilight aktiv</span><input class="focusable" id="outputEnabled" type="checkbox"></label>
+      <div class="form-grid">
+        <label>WLED-IP<input class="focusable" id="wledIp" placeholder="z. B. 192.168.x.x"></label>
+        <label>UDP-Port<input class="focusable" id="wledPort" type="number" value="21324"></label>
+        <label>LEDs oben<input class="focusable" id="ledTop" type="number" min="0" max="490"></label>
+        <label>LEDs rechts<input class="focusable" id="ledRight" type="number" min="0" max="490"></label>
+        <label>LEDs unten<input class="focusable" id="ledBottom" type="number" min="0" max="490"></label>
+        <label>LEDs links<input class="focusable" id="ledLeft" type="number" min="0" max="490"></label>
+        <label>Erste LED
+          <select class="focusable" id="startCorner">
+            <option value="0">Oben links</option><option value="1">Oben rechts</option>
+            <option value="2">Unten rechts</option><option value="3">Unten links</option>
+          </select>
+        </label>
+        <label class="toggle inline"><span>Im Uhrzeigersinn</span><input class="focusable" id="clockwise" type="checkbox"></label>
+      </div>
+      <div class="button-row">
+        <button type="button" id="wledCheck" class="focusable secondary">WLED-Verbindung prüfen</button>
+        <button class="focusable test" data-color="red">Rot testen</button>
+        <button class="focusable test" data-color="green">Grün testen</button>
+        <button class="focusable test" data-color="blue">Blau testen</button>
+        <button class="focusable test" data-color="white">Weiß testen</button>
+        <button class="focusable test secondary" data-color="off">Aus</button>
+        <button class="focusable test secondary" data-color="sides">LED-Seiten prüfen</button>
+      </div>
+      <p id="wledCheckResult" class="hint" role="status"></p>
+      <p class="hint">Testbilder laufen im Vollbild. ←/→ wechselt das Bild, Zurück beendet den Test.</p>
+      <button type="button" id="screenTest" class="focusable secondary">Bildschirm-Testbilder anzeigen</button>
+    </section>
+
+    <section class="card">
+      <h2>Bild und Reaktion</h2>
+      <label class="toggle row"><span>Filmränder automatisch verfolgen</span><input class="focusable" id="followMovieEdges" type="checkbox"></label>
+      <p class="hint">Bei schwarzen Balken folgt der Streifen dem sichtbaren Bild, etwa bei 21:9 oder 4:3.</p>
+      <label class="toggle row"><span>Flächenabtastung (PPI)</span><input class="focusable" id="ppiAreaSampling" type="checkbox"></label>
+      <p class="hint">Mehrere nahe Messblöcke glätten einzelne Farbspitzen und Übergänge.</p>
+      <div class="form-grid">
+        <label>Ziel-FPS<input class="focusable" id="targetFps" type="number" min="10" max="120" step="5"></label>
+        <label>Abtastschritt<input class="focusable" id="sampleStride" type="number" min="1" max="12"></label>
+        <label>Helligkeit %<input class="focusable" id="brightness" type="number" min="1" max="100"></label>
+        <label>Glättung %<input class="focusable" id="smoothing" type="number" min="0" max="99"></label>
+        <label>PPI-Messpunkte<input class="focusable" id="ppiZones" type="number" min="4" max="73"></label>
+        <label>Randtiefe % (Videoquelle)<input class="focusable" id="bandPercent" type="number" min="1" max="25"></label>
+        <label class="toggle inline"><span>HDR/PQ</span><input class="focusable" id="hdr" type="checkbox"></label>
+        <label>HDR-Referenz nits<input class="focusable" id="hdrReferenceNits" type="number" min="100" max="4000"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Home Assistant · MQTT Discovery</h2>
+      <label class="toggle row"><span>MQTT aktivieren</span><input class="focusable" id="mqttEnabled" type="checkbox"></label>
+      <div class="form-grid">
+        <label>Broker / Host<input class="focusable" id="mqttHost"></label>
+        <label>Port<input class="focusable" id="mqttPort" type="number" value="1883"></label>
+        <label>Benutzer<input class="focusable" id="mqttUsername"></label>
+        <label>Passwort<input class="focusable" id="mqttPassword" type="password" placeholder="leer = unverändert"></label>
+        <label class="toggle inline"><span>Gespeichertes Passwort löschen</span><input class="focusable" id="clearMqttPassword" type="checkbox"></label>
+        <label>Client-ID<input class="focusable" id="mqttClientId"></label>
+        <label>Basistopic<input class="focusable" id="mqttBaseTopic"></label>
+        <label>Discovery-Präfix<input class="focusable" id="mqttDiscoveryPrefix"></label>
+        <label class="toggle inline"><span>TLS</span><input class="focusable" id="mqttTls" type="checkbox"></label>
+      </div>
+      <p class="hint">Nach dem Speichern erscheinen die Entitäten automatisch in Home Assistant. Das Passwort bleibt ausschließlich im privaten App-Datenbereich des Fernsehers.</p>
+    </section>
+
+    <footer>
+      <div id="message">Noch keine Änderungen gespeichert.</div>
+      <button id="save" class="focusable primary">Speichern und Dienst neu laden</button>
+    </footer>
+  </main>
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
